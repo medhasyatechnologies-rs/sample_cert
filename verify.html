@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Verify your Medhasya Technologies internship certificate and offer letter by entering your Certificate ID." />
+    <title>Verify Certificate — Medhasya Technologies</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Lato:wght@300;400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+      :root{--ink:#0a0a0a;--cream:#f5f0e8;--accent:#e8431a;--accent2:#f5a623;--muted:#7a7468;--border:#e0dbd0;--green:#22c55e;--navy:#0d1b3e;--gold:#c9a84c;--gold2:#e8c96d;--gold3:#a07830;--cert-cream:#fffdf5}
+      html{scroll-behavior:smooth}
+      body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+      header{display:flex;align-items:center;justify-content:space-between;padding:20px 48px;border-bottom:1px solid var(--border);background:rgba(245,240,232,.95);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
+      .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+      .brand-icon{width:44px;height:44px;background:var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:"Syne",sans-serif;font-weight:800;font-size:20px;color:var(--cream)}
+      .brand-name{font-family:"Syne",sans-serif;font-size:22px;font-weight:800;color:var(--ink)}
+      .brand-sub{font-size:11px;color:var(--muted);font-weight:300;text-transform:uppercase;letter-spacing:.06em}
+      .back-btn{padding:9px 20px;background:transparent;color:var(--ink);border:1.5px solid var(--border);border-radius:100px;font-family:"DM Sans",sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+      .back-btn:hover{border-color:var(--ink)}
+      main{max-width:1060px;margin:0 auto;padding:48px 24px 80px}
+      .search-section{text-align:center;margin-bottom:48px}
+      .search-section h1{font-family:"Syne",sans-serif;font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:8px}
+      .search-section p{color:var(--muted);font-weight:300;margin-bottom:28px}
+      .search-row{display:flex;gap:10px;max-width:520px;margin:0 auto}
+      .search-row input{flex:1;padding:13px 18px;background:white;border:1.5px solid var(--border);border-radius:12px;font-family:"DM Sans",sans-serif;font-size:14px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+      .search-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,67,26,.1)}
+      .search-row button{padding:13px 24px;background:var(--ink);color:var(--cream);border:none;border-radius:12px;font-family:"Syne",sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap}
+      .search-row button:hover{background:var(--accent);transform:translateY(-1px)}
+      #loading-state,#error-state,#pending-state{text-align:center;padding:60px 20px;display:none}
+      .state-icon{font-size:48px;margin-bottom:16px}
+      .state-title{font-family:"Syne",sans-serif;font-size:22px;font-weight:800;margin-bottom:8px}
+      .state-desc{color:var(--muted);font-weight:300;font-size:14px;line-height:1.6}
+      #result-section{display:none}
+      .verified-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.12);border:1.5px solid rgba(34,197,94,.3);color:#16a34a;padding:7px 18px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:28px}
+      .verified-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 1.5s infinite}
+      @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+      .info-card{background:white;border:1px solid var(--border);border-radius:20px;padding:28px 32px;margin-bottom:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .info-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-bottom:4px}
+      .info-value{font-family:"Syne",sans-serif;font-size:15px;font-weight:700}
+      .tabs{display:flex;gap:4px;margin-bottom:24px;background:white;border:1px solid var(--border);border-radius:12px;padding:4px;width:fit-content}
+      .tab-btn{padding:9px 22px;border:none;background:transparent;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;border-radius:9px;transition:all .2s}
+      .tab-btn.active{background:var(--ink);color:var(--cream)}
+      #cert-tab,#offer-tab{display:none}
+      #cert-tab.active,#offer-tab.active{display:block}
+      .action-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+      .dl-btn{padding:13px 28px;border:none;border-radius:12px;font-family:"Syne",sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:8px}
+      .dl-btn.primary{background:var(--ink);color:var(--cream)}
+      .dl-btn.primary:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,67,26,.3)}
+      .dl-btn.secondary{background:white;color:var(--ink);border:1.5px solid var(--border)}
+      .dl-btn.secondary:hover{border-color:var(--ink);transform:translateY(-2px)}
+      .dl-btn:disabled{opacity:.6;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+      .cert-outer-wrap{background:white;border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:20px;overflow-x:auto}
+      .cert-wrap-inner{max-width:980px;margin:0 auto}
+      .cert{width:960px;background:var(--cert-cream);position:relative;font-family:"Lato",sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.7);overflow:visible;transform:translateZ(0)}
+      .cert-bg{position:absolute;left:0;top:0;right:0;bottom:0;z-index:0;pointer-events:none}
+      .cert-bg-diag{position:absolute;left:0;top:0;right:0;bottom:0;background:repeating-linear-gradient(-55deg,transparent,transparent 28px,rgba(201,168,76,.022) 28px,rgba(201,168,76,.022) 29px)}
+      .cert-bg-radial{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.05) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+      .cert-stamp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;opacity:.06;pointer-events:none}
+      .cert-stamp img{width:360px;height:360px;object-fit:contain;display:block}
+      .b1{position:absolute;left:0;top:0;right:0;bottom:0;border:13px solid var(--navy);pointer-events:none;z-index:30}
+      .b1i{position:absolute;left:13px;top:13px;right:13px;bottom:13px;border:2px solid var(--gold);pointer-events:none;z-index:30}
+      .b2{position:absolute;left:17px;top:17px;right:17px;bottom:17px;border:2px solid var(--gold);pointer-events:none;z-index:30;box-shadow:0 0 10px rgba(201,168,76,.25)}
+      .b3{position:absolute;left:21px;top:21px;right:21px;bottom:21px;border:1px solid var(--gold);pointer-events:none;z-index:30;opacity:.65}
+      .sbl{position:absolute;left:0;top:0;width:34px;height:100%;background:var(--navy);z-index:25}
+      .sbr{position:absolute;right:0;top:0;width:34px;height:100%;background:var(--navy);z-index:25}
+      .sbl::after,.sbr::after{content:"";position:absolute;top:10%;bottom:10%;width:4px;background:var(--gold)}
+      .sbl::after{right:0}
+      .sbr::after{left:0}
+      .corn{position:absolute;z-index:31;pointer-events:none;width:80px;height:80px}
+      .corn.tl{top:26px;left:26px}
+      .corn.tr{top:26px;right:26px;transform:scaleX(-1)}
+      .corn.bl{bottom:26px;left:26px;transform:scaleY(-1)}
+      .corn.br{bottom:26px;right:26px;transform:scale(-1,-1)}
+      .cert-content{position:relative;z-index:5;padding:28px 62px 16px}
+      .cert-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+      .logo-blk{display:flex;align-items:center;gap:12px}
+      .logo-blk img{width:62px;height:62px;object-fit:contain;display:block}
+      .logo-blk .org{font-family:"Playfair Display",serif;font-size:1.38rem;font-weight:800;color:var(--navy);letter-spacing:.08em}
+      .logo-blk .tag{font-size:.58rem;color:var(--gold3);letter-spacing:.18em;text-transform:uppercase;margin-top:1px}
+      .logo-blk .msme-tag{font-size:.55rem;color:#888;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+      .cert-hdr-full{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:2px}
+      .hdr-side-logo{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+      .hdr-side-logo img{object-fit:contain}
+      .hdr-side-lbl{font-size:.52rem;color:#aaa;letter-spacing:.12em;text-transform:uppercase}
+      .gdiv,.gdiv2{display:block;width:100%;overflow:visible;line-height:0;font-size:0}
+      .gdiv{margin:10px 0 6px}
+      .gdiv2{margin:4px 0 6px}
+      .title-blk{text-align:center;margin:4px 0 2px}
+      .certtype-sub{font-size:.62rem;letter-spacing:.26em;color:#888;text-transform:uppercase;margin-bottom:5px}
+      .main-title{font-family:"Playfair Display",serif;font-size:1.9rem;font-weight:800;color:var(--navy);letter-spacing:.12em;line-height:1.1;text-transform:uppercase}
+      .certify-line{text-align:center;font-family:"EB Garamond",serif;font-size:1rem;color:#555;letter-spacing:.04em;margin:4px 0 2px}
+      .name-wrap{text-align:center;margin:3px 0 3px}
+      .cert-name{font-family:"Playfair Display",serif;font-size:2.6rem;font-weight:700;color:var(--navy);position:relative;display:inline-block;padding-bottom:6px;white-space: nowrap;}
+      .cert-name::before{content:"";position:absolute;bottom:0;left:8%;right:8%;height:1.5px;background:var(--gold)}
+      .body-txt{font-family:"EB Garamond",serif;font-size:.97rem;color:#333;line-height:1.7;text-align:center;max-width:760px;margin:4px auto 4px}
+      .body-txt strong{color:var(--navy);font-weight:600}
+      .issued-line{text-align:center;font-size:.72rem;color:#666;letter-spacing:.08em;margin:2px 0 6px}
+      .cert-ftr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:2px}
+      .qr-blk{text-align:center;min-width:96px;flex-shrink:0}
+      .qr-blk canvas,.qr-blk img{width:96px!important;height:96px!important;display:block;margin:0 auto}
+      .qr-id{font-size:.6rem;color:var(--gold3);font-weight:700;letter-spacing:.05em;margin-top:3px}
+      .qr-lbl{font-size:.56rem;color:#aaa;letter-spacing:.05em}
+      .qr-center-blk{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+      .qr-center-blk canvas,.qr-center-blk img{width:108px!important;height:108px!important;display:block;margin:0 auto}
+      .qr-center-id{font-size:.62rem;color:var(--gold3);font-weight:700;letter-spacing:.05em;margin-top:4px}
+      .qr-center-lbl{font-size:.56rem;color:#aaa;letter-spacing:.05em}
+      .partner-blk{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding-bottom:4px}
+      .partner-logos{display:flex;align-items:center;justify-content:center;gap:18px}
+      .partner-logos img{object-fit:contain}
+      .partner-lbl{font-size:.52rem;color:#aaa;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+      .sig-blk{text-align:center;min-width:210px;flex-shrink:0;display:flex;flex-direction:column;align-items:center}
+      .sig-img{display:block;width:200px;height:68px;object-fit:contain;object-position:center bottom;margin-bottom:-14px}
+      .sig-line{width:170px;height:2px;background:#c9a84c;flex-shrink:0;margin-top:0}
+      .sig-name{font-family:"Playfair Display",serif;font-size:.92rem;font-weight:700;color:var(--navy);letter-spacing:.06em;margin-top:5px}
+      .sig-role{font-size:.6rem;color:#777;letter-spacing:.1em;text-transform:uppercase;margin-top:1px}
+      .cert-bottom-strip{background:var(--navy);border-top:3px solid var(--gold3);padding:10px 62px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:35}
+      .cbs-verify{font-size:.72rem;color:var(--gold2);letter-spacing:.07em}
+      .cbs-verify a{color:var(--gold2);text-decoration:underline}
+      .cbs-udyam{font-size:.72rem;color:#ccc;letter-spacing:.07em}
+      .cbs-udyam span{color:var(--gold2);font-weight:700}
+      .offer-outer-wrap{background:white;border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:20px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+      .ltr-wrap{background:#fff;border-radius:14px;overflow:hidden;border:2px solid #b5a26a;min-width:600px;}
+      .ltr-topbar{background:#1a1a2e;padding:7px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:3px solid #b5a26a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .ltr-topbar span{color:#f0d080;font-size:9.5px;letter-spacing:.05em;font-weight:600}
+      .ltr-header{padding:12px 20px 10px;background:#fff;display:flex;align-items:center;gap:14px;border-bottom:3px solid #b5a26a}
+      .ltr-logo{width:70px;height:70px;object-fit:contain}
+      .ltr-co-name{font-family:"Playfair Display",serif;font-size:18px;color:#1a1a2e;letter-spacing:.03em}
+      .ltr-co-sub{font-size:10px;color:#666;margin-top:2px}
+      .ltr-co-tag{font-size:9.5px;color:#b5a26a;font-weight:700;margin-top:3px;letter-spacing:.04em}
+      .ltr-badge{text-align:center;padding:9px 0 7px}
+      .ltr-badge-inner{display:inline-block;background:#1a1a2e;color:#f0d080;font-size:11px;font-weight:700;letter-spacing:.12em;padding:5px 28px;border-radius:30px;border:2px solid #b5a26a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .ltr-inner{padding:4px 20px 12px}
+      .ltr-meta-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:10.5px;color:#444;margin-bottom:9px;padding:5px 10px;background:#fdf8ee;border-left:4px solid #b5a26a;border-radius:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .ltr-to{font-size:10.5px;color:#222;margin-bottom:7px;line-height:1.6}
+      .ltr-to strong{font-size:12px;color:#1a1a2e}
+      .ltr-subject{font-size:11px;font-weight:700;color:#1a1a2e;margin-bottom:7px;background:#fdf8ee;padding:5px 11px;border-radius:5px;border-left:4px solid #b5a26a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .ltr-body{font-size:10.5px;color:#333;line-height:1.65;margin-bottom:9px}
+      .details-title{font-size:11px;font-weight:700;color:#fff;background:#1a1a2e;padding:5px 11px;border-radius:5px 5px 0 0;border-bottom:2px solid #b5a26a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .details-table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:9px;border:1.5px solid #e8d99a;border-top:none}
+      .details-table tr{border-bottom:1px solid #f0e8d0}
+      .details-table tr:last-child{border-bottom:none}
+      .details-table td{padding:4px 7px;vertical-align:middle}
+      .details-table td:first-child{font-weight:600;color:#1a1a2e;width:36%;background:#fdf8ee;border-right:1px solid #e8d99a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .details-table td:nth-child(2){width:3%;color:#b5a26a;font-weight:700;text-align:center;background:#fdf8ee;border-right:1px solid #e8d99a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .details-table td:last-child{color:#222}
+      .bottom-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+      .ltr-close-short{font-size:10.5px;color:#333;line-height:1.65;flex:1}
+      .ltr-sign-box{text-align:center;min-width:160px}
+      .ltr-sign-img{height:70px;object-fit:contain;display:block;margin:0 auto 3px}
+      .ltr-sign-line{border-top:1.5px solid #1a1a2e;width:150px;margin:0 auto 3px}
+      .ltr-sign-name{font-size:11px;font-weight:700;color:#1a1a2e}
+      .ltr-sign-role{font-size:9.5px;color:#555}
+      .ltr-footer{background:#1a1a2e;border-top:3px solid #b5a26a;color:#f0d080;padding:8px 20px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:9.5px;align-items:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .ltr-footer a{color:#f0d080;text-decoration:none}
+      .ltr-footer .dot{color:#b5a26a}
+      .learning-list{font-size:10px;color:#222;margin:4px 0 9px 0;padding-left:18px}
+      .learning-list li{padding:2px 0;line-height:1.5}
+      .aicte-note{font-size:10px;color:#555;font-style:italic;margin-bottom:8px;padding:4px 10px;border-left:3px solid #b5a26a;background:#fdf8ee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      footer{border-top:1px solid var(--border);padding:24px 48px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+      /* ── MOBILE FIXES ── */
+      @media(max-width:768px){
+        header{padding:12px 16px}
+        .brand-name{font-size:18px}
+        .brand-sub{display:none}
+        .back-btn{padding:7px 14px;font-size:12px}
+        main{padding:24px 14px 60px}
+        .search-section h1{font-size:26px}
+        .search-row{flex-direction:column}
+        .search-row input,.search-row button{width:100%}
+        .info-card{grid-template-columns:1fr 1fr;gap:14px;padding:18px 16px}
+        .info-value{font-size:13px}
+        .tabs{width:100%}
+        .tab-btn{flex:1;text-align:center;padding:9px 10px;font-size:13px}
+        .action-row{flex-direction:column}
+        .dl-btn{width:100%;justify-content:center}
+        .cert-outer-wrap{padding:12px 8px}
+        .offer-outer-wrap{padding:12px 8px;overflow-x:auto}
+        footer{flex-direction:column;gap:8px;text-align:center;padding:20px}
+      }
+      @media(max-width:480px){
+        .info-card{grid-template-columns:1fr}
+        .search-section h1{font-size:22px}
+      }
+      /* Certificate mobile scale wrapper */
+      .cert-scale-wrap{
+        width:100%;
+        overflow:hidden;
+        display:flex;
+        justify-content:center;
+      }
+      @media(max-width:1020px){
+        .cert-scale-wrap{
+          overflow-x:auto;
+          justify-content:flex-start;
+          -webkit-overflow-scrolling:touch;
+        }
+      }
+      @media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body{background:#fffdf5!important}header,footer,.search-section,.verified-badge,.info-card,.tabs,.action-row,#loading-state,#error-state,#pending-state,#offer-tab{display:none!important}main{padding:0!important;margin:0!important;max-width:100%!important}.cert-outer-wrap{border:none!important;border-radius:0!important;padding:0!important;box-shadow:none!important;overflow:visible!important}.cert-wrap-inner{max-width:100%!important}.cert{width:100%!important;box-shadow:none!important;page-break-inside:avoid}#result-section{display:block!important}#cert-tab{display:block!important}.b1,.b1i,.b2,.b3,.sbl,.sbr,.corn,.cert-bottom-strip{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">
+        <div class="brand-icon">M</div>
+        <div>
+          <div class="brand-name">Medhasya</div>
+          <div class="brand-sub">Knowledge · Growth · Excellence</div>
+        </div>
+      </a>
+      <a class="back-btn" href="index.html">← Back to Home</a>
+    </header>
+ 
+    <main>
+      <div class="search-section">
+        <h1>Verify Certificate</h1>
+        <p>Enter a Certificate ID to check its authenticity and view documents.</p>
+        <div class="search-row">
+          <input id="cert-id-input" type="text" placeholder="e.g. MEDH-CERT-2026-001" autocomplete="off" spellcheck="false" aria-label="Certificate ID" />
+          <button onclick="lookupCertificate()">Verify →</button>
+        </div>
+      </div>
+ 
+      <div id="loading-state"><div class="state-icon">⏳</div><div class="state-title">Fetching certificate...</div><div class="state-desc">Looking up the database.</div></div>
+      <div id="error-state"><div class="state-icon">❌</div><div class="state-title">Certificate Not Found</div><div class="state-desc">The ID you entered doesn't match any record.<br/>Double-check and try again, or contact <strong>medhasyatechnologies@gmail.com</strong>.</div></div>
+      <div id="pending-state"><div class="state-icon">⏳</div><div class="state-title">Not Approved Yet</div><div class="state-desc">Your application is under review. Once the admin approves your payment,<br/>your certificate and offer letter will be available here within 24 hours.</div></div>
+ 
+      <div id="result-section">
+        <div class="verified-badge"><div class="verified-dot"></div>✅ Verified Certificate</div>
+        <div class="info-card" id="info-card"></div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('cert',this)">📄 Certificate</button>
+          <button class="tab-btn" onclick="switchTab('offer',this)">📋 Offer Letter</button>
+        </div>
+        <div id="cert-tab" class="active">
+          <div class="cert-outer-wrap"><div class="cert-scale-wrap"><div class="cert-wrap-inner" id="cert-wrap"></div></div></div>
+          <div class="action-row">
+            <button class="dl-btn primary" onclick="downloadCertificate()">⬇ Download / Save Certificate</button>
+            <button class="dl-btn secondary" onclick="printCertificate()">🖨 Print / Save as PDF</button>
+          </div>
+        </div>
+        <div id="offer-tab">
+          <div class="offer-outer-wrap" id="offer-wrap"></div>
+          <div class="action-row">
+            <button class="dl-btn primary" onclick="downloadOfferLetter()">⬇ Download / Save Offer Letter</button>
+          </div>
+        </div>
+      </div>
+    </main>
+ 
+    <footer>
+      <div>© 2026 <strong>Medhasya Technologies</strong>. All rights reserved.</div>
+      <div>Hyderabad, Telangana, India</div>
+      <div>medhasyatechnologies@gmail.com</div>
+    </footer>
+ 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+ 
+    <script>
+     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwrriHiD4QOJZkUogB3wLKldEYGiutRfXaw5w-WZKcgkkrlH4nYLkTGsmIqXpH3-8LX/exec";
+      let currentStudent = null;
+ 
+      function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+ 
+      /* ── Parse any raw date from Sheets into {y, m, d} (all integers) ── */
+      function parseDate(raw) {
+        if (!raw && raw !== 0) return null;
+        var s = String(raw).trim();
+        var MONTHS = ["january","february","march","april","may","june",
+                      "july","august","september","october","november","december"];
+ 
+        // "30 April 2025" or "April 30, 2025"
+        var mLong = s.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+        if (mLong) {
+          var mi = MONTHS.indexOf(mLong[2].toLowerCase());
+          if (mi !== -1) return {y:+mLong[3], m:mi, d:+mLong[1]};
+        }
+        var mLong2 = s.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+        if (mLong2) {
+          var mi2 = MONTHS.indexOf(mLong2[1].toLowerCase());
+          if (mi2 !== -1) return {y:+mLong2[3], m:mi2, d:+mLong2[2]};
+        }
+ 
+        // ISO: YYYY-MM-DD
+        var mISO = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+        if (mISO) return {y:+mISO[1], m:+mISO[2]-1, d:+mISO[3]};
+ 
+        // M/D/YYYY or D/M/YYYY
+        var mSlash = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (mSlash) {
+          var a=+mSlash[1], b=+mSlash[2], yr=+mSlash[3];
+          if (a > 12) return {y:yr, m:b-1, d:a};   // D/M/YYYY
+          return {y:yr, m:a-1, d:b};               // M/D/YYYY (Sheets default)
+        }
+ 
+        // D-M-YYYY
+        var mDash = s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
+        if (mDash) return {y:+mDash[3], m:+mDash[2]-1, d:+mDash[1]};
+ 
+        // Google Sheets serial number (days since Dec 30 1899)
+        var serial = parseFloat(s);
+        if (!isNaN(serial) && serial > 40000 && serial < 60000) {
+          var days = Math.floor(serial);
+          var y = 1900, m = 0, d = days - 1;
+          // Sheets incorrectly treats 1900 as a leap year; correct for dates after Feb 28 1900
+          if (d >= 60) d--;
+          var dims = function(yr){ return [31,((yr%4===0&&yr%100!==0)||(yr%400===0))?29:28,31,30,31,30,31,31,30,31,30,31]; };
+          while (true) {
+            var yd = dims(y).reduce(function(a,b){return a+b;},0);
+            if (d < yd) break;
+            d -= yd; y++;
+          }
+          var dm = dims(y);
+          for (var i=0;i<12;i++) { if(d < dm[i]) { m=i; d++; break; } d-=dm[i]; }
+          return {y:y, m:m, d:d};
+        }
+        return null;
+      }
+ 
+      /* ── Format a parsed date object as "D Month YYYY" ── */
+      function fmtParsed(p) {
+        if (!p) return "";
+        var MONTHS = ["January","February","March","April","May","June",
+                      "July","August","September","October","November","December"];
+        return p.d+" "+MONTHS[p.m]+" "+p.y;
+      }
+ 
+      /* ── Public fmtDate used in templates ── */
+      function fmtDate(raw) {
+        return fmtParsed(parseDate(raw));
+      }
+ 
+      /* ── Add N days to a parsed date object (handles month/year rollovers) ── */
+      function addDays(p, n) {
+        if (!p) return null;
+        var dims = function(yr){ return [31,((yr%4===0&&yr%100!==0)||(yr%400===0))?29:28,31,30,31,30,31,31,30,31,30,31]; };
+        var y=p.y, m=p.m, d=p.d+n;
+        while (d > dims(y)[m]) { d -= dims(y)[m]; m++; if(m>11){m=0;y++;} }
+        while (d < 1) { m--; if(m<0){m=11;y--;} d += dims(y)[m]; }
+        return {y:y, m:m, d:d};
+      }
+ 
+      function showState(state){
+        ["loading-state","error-state","pending-state","result-section"].forEach(function(id){document.getElementById(id).style.display="none"});
+        var map={loading:"loading-state",error:"error-state",pending:"pending-state",result:"result-section"};
+        if(map[state])document.getElementById(map[state]).style.display="block";
+      }
+ 
+      function getCertIdFromUrl(){
+        var params=new URLSearchParams(window.location.search);
+        var id=params.get("id");
+        if(id)return id;
+        var hash=window.location.hash;
+        if(hash){var qIdx=hash.indexOf("?");if(qIdx!==-1){var hp=new URLSearchParams(hash.substring(qIdx+1));id=hp.get("id");if(id)return id;}}
+        return null;
+      }
+ 
+      window.addEventListener("DOMContentLoaded",function(){
+        var id=getCertIdFromUrl();
+        if(id){document.getElementById("cert-id-input").value=id;lookupCertificate();}
+      });
+ 
+      window.lookupCertificate=async function(){
+        var id=document.getElementById("cert-id-input").value.trim().toUpperCase();
+        if(!id)return;
+        showState("loading");
+        try{
+          var res=await fetch(APPS_SCRIPT_URL+"?t="+Date.now());
+          if(!res.ok)throw new Error("Network response was not ok: "+res.status);
+          var allStudents=await res.json();
+          if(!Array.isArray(allStudents))throw new Error("Invalid data from server.");
+ 
+          if(allStudents.length > 0){
+            console.log("[DEBUG] Column keys from sheet:", Object.keys(allStudents[0]));
+            console.log("[DEBUG] First record Start/End raw values:",
+              allStudents[0]["Start"], "|", allStudents[0]["End"]);
+          }
+ 
+          var s=allStudents.find(function(r){return(r["Certificate ID"]||"").trim().toUpperCase()===id;});
+          if(!s){showState("error");return;}
+ 
+          console.log("[DEBUG] Matched student raw data:", JSON.stringify(s, null, 2));
+          console.log("[DEBUG] Start raw:", s["Start"], "→ parsed:", parseDate(s["Start"]), "→ formatted:", fmtDate(s["Start"]));
+          console.log("[DEBUG] End raw:  ", s["End"],   "→ parsed:", parseDate(s["End"]),   "→ formatted:", fmtDate(s["End"]));
+ 
+          if((s.status||"").toLowerCase()!=="approved"){showState("pending");return;}
+          currentStudent=s;
+          renderResult(s);
+          showState("result");
+        }catch(e){
+          console.error("[lookupCertificate]",e);
+          showState("error");
+        }
+      };
+ 
+      function renderResult(s){
+        var certID  = s["Certificate ID"] || "";
+        var name    = s["Name"]     || s.name     || "";
+        var roll    = s["Roll No"]  || s.roll     || "";
+        var college = s["College"]  || s.college  || "";
+        var domain  = s["Domain"]   || s.domain   || "";
+        var dur     = s["Duration"] || s.duration || "";
+        var course  = s["Course"]   || s.course   || "";
+        var yr      = s["Year"]     || s.year     || "";
+        var stipend = (s["Stiphend"] || s["Stipend"] || s.stipend || "Unpaid").toString().trim();
+        var mentor  = s["Mentor Name"] || s.mentorName || "B VENKATESH";
+ 
+        var start = s["Start"]
+                 || s["Start Date"]
+                 || s["StartDate"]
+                 || s["Internship Start"]
+                 || s["InternshipStart"]
+                 || s.start || "";
+ 
+        var end   = s["End"]
+                 || s["End Date"]
+                 || s["EndDate"]
+                 || s["Internship End"]
+                 || s["InternshipEnd"]
+                 || s.end || "";
+ 
+        console.log("[renderResult] start used:", start, "| end used:", end);
+ 
+        document.getElementById("info-card").innerHTML=
+          '<div><div class="info-label">Certificate ID</div><div class="info-value">'+esc(certID)+'</div></div>'+
+          '<div><div class="info-label">Student Name</div><div class="info-value">'+esc(name)+'</div></div>'+
+          '<div><div class="info-label">Roll Number</div><div class="info-value">'+esc(roll)+'</div></div>'+
+          '<div><div class="info-label">College</div><div class="info-value">'+esc(college||"—")+'</div></div>'+
+          '<div><div class="info-label">Domain</div><div class="info-value">'+esc(domain)+'</div></div>'+
+          '<div><div class="info-label">Period</div><div class="info-value">'+esc(fmtDate(start))+' – '+esc(fmtDate(end))+'</div></div>';
+ 
+        renderCertificate({certID,name,roll,college,domain,dur,start,end,stipend});
+        renderOfferLetter({certID,name,roll,college,domain,dur,start,end,course,yr,stipend,mentor});
+      }
+ 
+      /* ── Certificate Render ── */
+      function renderCertificate({certID,name,roll,college,domain,dur,start,end,stipend}){
+        var colTxt=college?" from <strong>"+esc(college)+"</strong>,":"";
+ 
+        // Issued date = end date + 1 day (pure arithmetic, no new Date(), no timezone shifts)
+        var issuedDD = "—";
+        var endParsed = parseDate(end);
+        if (endParsed) {
+          var issuedParsed = addDays(endParsed, 1);
+          issuedDD = String(issuedParsed.d).padStart(2,"0")+"/"+
+                     String(issuedParsed.m+1).padStart(2,"0")+"/"+issuedParsed.y;
+        }
+ 
+        var cornerSVG='<svg class="CORNER_CLASS" viewBox="0 0 80 80" fill="none"><path d="M8 8L72 8" stroke="#c9a84c" stroke-width="2.5"/><path d="M8 8L8 72" stroke="#c9a84c" stroke-width="2.5"/><path d="M8 8L28 28" stroke="#a07830" stroke-width="1.2" opacity=".7"/><circle cx="8" cy="8" r="5" fill="#c9a84c"/><circle cx="72" cy="8" r="3" fill="#a07830"/><circle cx="8" cy="72" r="3" fill="#a07830"/></svg>';
+        var corners=['tl','tr','bl','br'].map(function(c){return cornerSVG.replace('CORNER_CLASS','corn '+c);}).join('');
+ 
+        var gradSVG1='<div class="gdiv"><svg width="100%" height="14" viewBox="0 0 836 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gd1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#a07830" stop-opacity="0"/><stop offset="15%" stop-color="#a07830"/><stop offset="50%" stop-color="#e8c96d"/><stop offset="85%" stop-color="#a07830"/><stop offset="100%" stop-color="#a07830" stop-opacity="0"/></linearGradient></defs><rect y="6" width="100%" height="2" fill="url(#gd1)"/><text x="50%" y="11" text-anchor="middle" font-size="10" fill="#c9a84c" font-family="serif" style="background:#fffdf5">✦</text><rect x="47%" y="5" width="6%" height="4" fill="#fffdf5"/><text x="50%" y="11" text-anchor="middle" font-size="10" fill="#c9a84c" font-family="serif">✦</text></svg></div>';
+        var gradSVG2='<div class="gdiv2"><svg width="100%" height="4" viewBox="0 0 836 4" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gd2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#a07830" stop-opacity="0"/><stop offset="15%" stop-color="#a07830"/><stop offset="50%" stop-color="#c9a84c"/><stop offset="85%" stop-color="#a07830"/><stop offset="100%" stop-color="#a07830" stop-opacity="0"/></linearGradient></defs><rect y="1.5" width="100%" height="1" fill="url(#gd2)"/></svg></div>';
+        var gradSVG3='<div class="gdiv2"><svg width="100%" height="4" viewBox="0 0 836 4" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gd3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#a07830" stop-opacity="0"/><stop offset="15%" stop-color="#a07830"/><stop offset="50%" stop-color="#c9a84c"/><stop offset="85%" stop-color="#a07830"/><stop offset="100%" stop-color="#a07830" stop-opacity="0"/></linearGradient></defs><rect y="1.5" width="100%" height="1" fill="url(#gd3)"/></svg></div>';
+ 
+        document.getElementById("cert-wrap").innerHTML=
+          '<div class="cert" id="verify-certificate">'+
+          '<div class="cert-bg"><div class="cert-bg-diag"></div><div class="cert-bg-radial"></div></div>'+
+          '<div class="cert-stamp"><img src="images/stamp.png" alt="Medhasya Watermark"></div>'+
+          '<div class="b1"></div><div class="b1i"></div><div class="b2"></div><div class="b3"></div>'+
+          '<div class="sbl"></div><div class="sbr"></div>'+
+          corners+
+          '<div class="cert-content">'+
+ 
+            '<div class="cert-hdr-full">'+
+              '<div class="hdr-side-logo">'+
+                '<img src="images/AICTE_LOGO-removebg-preview.png" alt="AICTE" style="width:64px;height:64px;">'+
+              '</div>'+
+              '<div class="logo-blk">'+
+                '<img src="images/stamp.png" alt="Medhasya Logo">'+
+                '<div>'+
+                  '<div class="org">MEDHASYA TECHNOLOGIES</div>'+
+                  '<div class="tag">Excellence in Technology Education</div>'+
+                  '<div class="msme-tag">An MSME Registered &amp; AICTE Approved Enterprise</div>'+
+                '</div>'+
+              '</div>'+
+              '<div class="hdr-side-logo">'+
+                '<img src="images/MSME-removebg-preview.png" alt="MSME" style="height:54px;max-width:120px;">'+
+              '</div>'+
+            '</div>'+
+ 
+            gradSVG1+
+            '<div class="title-blk"><div class="main-title">Certificate of<br>Completion</div></div>'+
+            gradSVG2+
+            '<div class="certify-line">This is to certify that</div>'+
+            '<div class="name-wrap"><div class="cert-name">'+esc(name)+'</div></div>'+
+            '<div class="body-txt">'+
+              'Bearing Roll No. <strong>'+esc(roll)+'</strong>'+colTxt+
+              ' has successfully completed a <strong>'+esc(dur)+' Internship Programme</strong> on'+
+              ' <strong>'+esc(domain)+'</strong>'+
+              ' from <strong>'+esc(fmtDate(start))+'</strong> to <strong>'+esc(fmtDate(end))+'</strong>'+
+              ' at Medhasya Technologies.'+(stipend.toLowerCase()==='paid'
+                ? ' Throughout the internship, the intern made significant contributions to live projects and was recognised with a stipend for their valuable work. This certificate is issued in appreciation of their professional commitment, technical proficiency, and outstanding contribution to the organisation.'
+                : ' During this period, the intern demonstrated exceptional dedication, strong analytical thinking, and outstanding problem-solving skills. This certificate is issued in recognition of their commitment to excellence and continuous learning.')+
+            '</div>'+
+            '<div class="issued-line">Issued Date: '+issuedDD+'</div>'+
+            gradSVG3+
+ 
+            '<div class="cert-ftr">'+
+              '<div style="flex:1;min-width:0;"></div>'+
+              '<div class="qr-center-blk">'+
+                '<div id="cert-qr-container"></div>'+
+                '<div class="qr-center-id">'+esc(certID)+'</div>'+
+                '<div class="qr-center-lbl">Scan to Verify</div>'+
+              '</div>'+
+              '<div class="sig-blk" style="flex:1;">'+
+                '<img class="sig-img" src="images/Gemini_Generated_Image_lsw934lsw934lsw9-removebg-preview.png" alt="Authorized Signature">'+
+                '<div class="sig-line"></div>'+
+                '<div class="sig-name">S SRAVANI</div>'+
+                '<div class="sig-role">Chief Executive Officer</div>'+
+                '<div class="sig-role">Medhasya Technologies</div>'+
+              '</div>'+
+            '</div>'+
+ 
+          '</div>'+
+          '<div class="cert-bottom-strip">'+
+            '<div class="cbs-verify">Verify Certificate: <a href="https://www.medhasyatechnologies.in/#verify" target="_blank">www.medhasyatechnologies.in/#verify</a></div>'+
+            '<div class="cbs-udyam">UDYAM Registration No: <span>UDYAM-AP-23-0085002</span></div>'+
+          '</div>'+
+          '</div>';
+ 
+        return new Promise(function(resolve){
+          setTimeout(function(){
+            var el=document.getElementById("cert-qr-container");
+            if(el){
+              el.innerHTML="";
+              new QRCode(el,{
+                text:"https://www.medhasyatechnologies.in/#verify?id="+encodeURIComponent(certID),
+                width:108,height:108,
+                colorDark:"#0d1b3e",colorLight:"#fffdf5",
+                correctLevel:QRCode.CorrectLevel.L,
+              });
+              setTimeout(function(){resolve();},900);
+            }else{resolve();}
+          },150);
+        });
+      }
+ 
+      /* ── Offer Letter ── */
+      function renderOfferLetter({certID,name,roll,college,domain,dur,start,end,course,yr,stipend,mentor}){
+        var _mo=["January","February","March","April","May","June","July","August","September","October","November","December"];
+ 
+        // Offer letter date = 1 day BEFORE start date (pure arithmetic, no new Date(), no timezone shifts)
+        var startParsed = parseDate(start);
+        var offerParsed = startParsed ? addDays(startParsed, -1) : null;
+        var today = offerParsed
+          ? String(offerParsed.d).padStart(2,"0")+" "+_mo[offerParsed.m]+" "+offerParsed.y
+          : (function(){ var n=new Date();
+              return String(n.getDate()).padStart(2,"0")+" "+_mo[n.getMonth()]+" "+n.getFullYear(); })();
+ 
+        document.getElementById("offer-wrap").innerHTML=
+          '<div class="ltr-wrap" id="offer-letter-el">'+
+          '<div class="ltr-topbar"><span>MEDHASYA TECHNOLOGIES ◆ MSME REGISTERED ENTERPRISE ◆ UDYAM-AP-23-0085002</span><span>EST. 2026</span></div>'+
+          '<div class="ltr-header"><img class="ltr-logo" src="images/stamp.png" alt="Medhasya Logo"><div><div class="ltr-co-name">MEDHASYA TECHNOLOGIES</div><div class="ltr-co-sub">An MSME Registered Enterprise</div><div class="ltr-co-tag">★ KNOWLEDGE · GROWTH · EXCELLENCE ★</div></div></div>'+
+          '<div class="ltr-badge"><span class="ltr-badge-inner">INTERNSHIP OFFER LETTER</span></div>'+
+          '<div class="ltr-inner">'+
+            '<div class="ltr-meta-row"><span>Date: <strong>'+today+'</strong></span><span>Ref No: <strong>'+esc(certID)+'</strong></span></div>'+
+            '<div class="ltr-to">To,<br><strong>'+esc(name)+'</strong><br><span>'+esc(course)+(yr?" | "+esc(yr):"")+'</span><br><span>'+esc(college)+'</span></div>'+
+            '<div class="ltr-subject">Subject: Offer of Internship — <span>'+esc(domain)+'</span></div>'+
+            '<div class="aicte-note">This internship program is designed in alignment with AICTE Internship Policy and Industry Internship Guidelines.</div>'+
+            '<div class="ltr-body">Dear <strong>'+esc(name)+'</strong>,<br><br>We are delighted to offer you an internship opportunity with <strong>MEDHASYA TECHNOLOGIES</strong> in the domain of <strong>'+esc(domain)+'</strong>. Your profile reflects the potential and enthusiasm that aligns with our organizational values of <em>Knowledge, Growth, and Excellence</em>. This internship is for a duration of <strong>'+esc(dur)+'</strong>, commencing from <strong>'+esc(fmtDate(start))+'</strong> and concluding on <strong>'+esc(fmtDate(end))+'</strong>.</div>'+
+            '<div class="details-title">Internship Details</div>'+
+            '<table class="details-table">'+
+              '<tr><td>Candidate Name</td><td>:</td><td>'+esc(name)+'</td></tr>'+
+              '<tr><td>Course / Branch</td><td>:</td><td>'+esc(course)+(yr?" ("+esc(yr)+")":"")+' </td></tr>'+
+              '<tr><td>College / University</td><td>:</td><td>'+esc(college)+'</td></tr>'+
+              '<tr><td>Position</td><td>:</td><td>Intern</td></tr>'+
+              '<tr><td>Domain</td><td>:</td><td>'+esc(domain)+'</td></tr>'+
+              '<tr><td>Duration</td><td>:</td><td>'+esc(dur)+'</td></tr>'+
+              '<tr><td>Internship Period</td><td>:</td><td>'+esc(fmtDate(start))+' to '+esc(fmtDate(end))+'</td></tr>'+
+              '<tr><td>Stipend</td><td>:</td><td>'+esc(stipend)+'</td></tr>'+
+              '<tr><td>Working Hours</td><td>:</td><td>Flexible</td></tr>'+
+              '<tr><td>Mentor Name</td><td>:</td><td>'+esc(mentor||"B VENKATESH")+'</td></tr>'+
+              '<tr><td>Mentor Designation</td><td>:</td><td>AI ENGINEER</td></tr>'+
+              '<tr><td>Official Email</td><td>:</td><td>medhasyatechnologies@gmail.com</td></tr>'+
+            '</table>'+
+            '<div class="details-title">Learning Outcomes</div>'+
+            '<ul class="learning-list"><li>Hands-on practical exposure to real-world industry tools and technologies.</li><li>Real-time project development experience under expert mentorship.</li><li>Industry workflow understanding and professional best practices.</li><li>Technical skill enhancement relevant to the domain of internship.</li><li>Professional communication skills and team collaboration experience.</li></ul>'+
+            '<div class="bottom-row">'+
+              '<div class="ltr-close-short">During the internship, you will work on assigned tasks and projects under the mentorship of our team. You are expected to maintain professionalism and demonstrate a commitment to learning.<br><br>Certificate of completion will be issued after successful completion of assigned tasks, attendance, and performance evaluation.<br><br>This letter can be submitted to the respective institution for academic internship verification purposes.<br><br>We warmly welcome you to the MEDHASYA TECHNOLOGIES family and wish you a successful internship experience.</div>'+
+              '<div class="ltr-sign-box"><img class="ltr-sign-img" src="images/Gemini_Generated_Image_lsw934lsw934lsw9-removebg-preview.png" alt="Authorized Signature"><div class="ltr-sign-line"></div><div class="ltr-sign-name">S SRAVANI</div><div class="ltr-sign-role">Founder &amp; Director</div><div class="ltr-sign-role">MEDHASYA TECHNOLOGIES</div></div>'+
+            '</div>'+
+          '</div>'+
+          '<div class="ltr-footer"><strong>MEDHASYA TECHNOLOGIES</strong><span class="dot">◆</span><span>UDYAM-AP-23-0085002</span><span class="dot">◆</span><span>medhasyatechnologies@gmail.com</span><span class="dot">◆</span><a href="https://www.medhasyatechnologies.in">www.medhasyatechnologies.in</a></div>'+
+          '</div>';
+      }
+ 
+      /* ════════════════════════════════════════════════════════
+         DOWNLOAD / PRINT ENGINE
+         Works on ALL devices including mobile.
+ 
+         Strategy:
+         1. Convert every <img> in the target element to a base64
+            data-URL using a same-origin fetch + FileReader.
+            This eliminates the CORS-tainted-canvas problem that
+            makes html-to-image produce a white image on mobile.
+         2. Collect all inline <style> blocks from the current page.
+         3. Open a new window, write a fully self-contained HTML
+            document (styles + base64 images), and call print().
+         4. On mobile the browser's native "Print → Save as PDF"
+            saves a perfect full-quality copy — no canvas needed.
+         ════════════════════════════════════════════════════════ */
+ 
+      /* Convert an <img> src to a base64 data-URL.
+         Same-origin images are fetched; already-data-URLs are
+         returned unchanged; anything that fails silently keeps
+         its original src so the page still renders. */
+      async function imgToDataUrl(img) {
+        var src = img.src || img.getAttribute("src") || "";
+        if (!src || src.startsWith("data:")) return src;
+        try {
+          var resp = await fetch(src, { cache: "force-cache" });
+          if (!resp.ok) throw new Error("fetch " + resp.status);
+          var blob = await resp.blob();
+          return await new Promise(function(resolve, reject) {
+            var fr = new FileReader();
+            fr.onload = function() { resolve(fr.result); };
+            fr.onerror = reject;
+            fr.readAsDataURL(blob);
+          });
+        } catch(e) {
+          console.warn("[imgToDataUrl] could not convert", src, e);
+          return src; // fallback to original — may still render in print
+        }
+      }
+ 
+      /* Collect all <style> text from the current document */
+      function getPageStyles() {
+        var css = "";
+        Array.from(document.querySelectorAll("style")).forEach(function(s) {
+          css += s.textContent + "\n";
+        });
+        return css;
+      }
+ 
+      /* Clone element, replace all img srcs with base64, return HTML string */
+      async function elementToSelfContainedHTML(el) {
+        var clone = el.cloneNode(true);
+        var imgs = Array.from(clone.querySelectorAll("img"));
+        // Also grab original imgs to get their loaded src
+        var origImgs = Array.from(el.querySelectorAll("img"));
+        await Promise.all(imgs.map(async function(cloneImg, i) {
+          var origSrc = (origImgs[i] && origImgs[i].src) ? origImgs[i].src : (cloneImg.src || "");
+          if (origSrc && !origSrc.startsWith("data:")) {
+            var dataUrl = await imgToDataUrl({ src: origSrc });
+            cloneImg.src = dataUrl;
+          }
+        }));
+        return clone.outerHTML;
+      }
+ 
+      /* Open a print window with the element rendered full-size */
+      async function openPrintWindow(el, bgColor, title, extraCss) {
+        bgColor = bgColor || "#ffffff";
+        extraCss = extraCss || "";
+        var elHtml = await elementToSelfContainedHTML(el);
+        var pageStyles = getPageStyles();
+        var html = "<!DOCTYPE html><html><head>" +
+          "<meta charset='UTF-8'>" +
+          "<meta name='viewport' content='width=device-width,initial-scale=1'>" +
+          "<title>" + title + "</title>" +
+          "<style>" +
+            pageStyles +
+            /* Reset page chrome for printing */
+            "*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}" +
+            "html,body{margin:0;padding:0;background:" + bgColor + "!important}" +
+            "@page{margin:0;size:auto}" +
+            /* Hide everything except the document itself */
+            "@media screen{body{display:flex;justify-content:center;align-items:flex-start;padding:20px;background:#e0e0e0!important}}" +
+            ".print-wrap{background:" + bgColor + ";display:inline-block;}" +
+            extraCss +
+          "</style>" +
+          "</head><body>" +
+          "<div class='print-wrap'>" + elHtml + "</div>" +
+          "<script>" +
+            "window.addEventListener('load',function(){" +
+              "setTimeout(function(){window.print();},800);" +
+            "});" +
+          "<\/script>" +
+          "</body></html>";
+ 
+        var pw = window.open("", "_blank");
+        if (!pw) {
+          alert("⚠️ Popup blocked!\n\nPlease allow popups for this site, then try again.\n\nAlternatively, use your browser's built-in Share → Print option.");
+          return;
+        }
+        pw.document.open();
+        pw.document.write(html);
+        pw.document.close();
+      }
+ 
+      /* ── Certificate download / print ── */
+      window.downloadCertificate = async function() {
+        if (!currentStudent) return;
+        var el = document.getElementById("verify-certificate");
+        if (!el) { alert("Certificate not found. Please reload."); return; }
+        var btn = document.querySelector("#cert-tab .dl-btn.primary");
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Preparing…"; }
+        try {
+          await openPrintWindow(el, "#fffdf5", "Medhasya Certificate",
+            ".print-wrap{box-shadow:none!important;width:960px;}" +
+            ".cert{box-shadow:none!important;}"
+          );
+        } catch(err) {
+          console.error("[downloadCertificate]", err);
+          alert("Failed: " + err.message);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "⬇ Download Certificate"; }
+        }
+      };
+ 
+      window.printCertificate = async function() {
+        if (!currentStudent) return;
+        var btn = document.querySelector("#cert-tab .dl-btn.secondary");
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Preparing…"; }
+        try {
+          var el = document.getElementById("verify-certificate");
+          await openPrintWindow(el, "#fffdf5", "Medhasya Certificate",
+            ".print-wrap{box-shadow:none!important;width:960px;}" +
+            ".cert{box-shadow:none!important;}"
+          );
+        } catch(err) {
+          console.error("[printCertificate]", err);
+          alert("Print failed: " + err.message);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "🖨 Print / Save PDF"; }
+        }
+      };
+ 
+      /* ── Offer Letter download ── */
+      window.downloadOfferLetter = async function() {
+        if (!currentStudent) return;
+        var el = document.getElementById("offer-letter-el");
+        if (!el) { alert("Offer letter not found. Please reload."); return; }
+        var btn = document.querySelector("#offer-tab .dl-btn.primary");
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Please wait…"; }
+        try {
+          await openPrintWindow(el, "#ffffff", "Medhasya Offer Letter",
+            ".print-wrap{width:100%;max-width:860px;}" +
+            ".ltr-wrap{min-width:unset!important;width:100%!important;}"
+          );
+        } catch(err) {
+          console.error("[downloadOfferLetter]", err);
+          alert("Failed: " + err.message);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "⬇ Download Offer Letter"; }
+        }
+      };
+ 
+      window.switchTab=function(tab,btn){
+        document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.remove("active");});
+        btn.classList.add("active");
+        document.getElementById("cert-tab").classList.toggle("active",tab==="cert");
+        document.getElementById("offer-tab").classList.toggle("active",tab==="offer");
+      };
+ 
+      document.getElementById("cert-id-input").addEventListener("keydown",function(e){if(e.key==="Enter")lookupCertificate();});
+    </script>
+  </body>
+</html>
