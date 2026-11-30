@@ -407,6 +407,7 @@
         var yr      = s["Year"]     || s.year     || "";
         var stipend = (s["Stiphend"] || s["Stipend"] || s.stipend || "Unpaid").toString().trim();
         var mentor  = s["Mentor Name"] || s.mentorName || "B VENKATESH";
+        var mode    = (s["InternshipMode"] || s["Internship Mode"] || s.internshipMode || "Online").toString().trim();
  
         var start = s["Start"]
                  || s["Start Date"]
@@ -432,12 +433,12 @@
           '<div><div class="info-label">Domain</div><div class="info-value">'+esc(domain)+'</div></div>'+
           '<div><div class="info-label">Period</div><div class="info-value">'+esc(fmtDate(start))+' – '+esc(fmtDate(end))+'</div></div>';
  
-        renderCertificate({certID,name,roll,college,domain,dur,start,end,stipend});
-        renderOfferLetter({certID,name,roll,college,domain,dur,start,end,course,yr,stipend,mentor});
+       renderCertificate({certID,name,roll,college,domain,dur,start,end,stipend,mode});
+renderOfferLetter({certID,name,roll,college,domain,dur,start,end,course,yr,stipend,mentor,mode});
       }
  
       /* ── Certificate Render ── */
-      function renderCertificate({certID,name,roll,college,domain,dur,start,end,stipend}){
+    function renderCertificate({certID,name,roll,college,domain,dur,start,end,stipend,mode}){
         var colTxt=college?" from <strong>"+esc(college)+"</strong>,":"";
  
         // Issued date = end date + 1 day (pure arithmetic, no new Date(), no timezone shifts)
@@ -489,7 +490,7 @@
             '<div class="name-wrap"><div class="cert-name">'+esc(name)+'</div></div>'+
             '<div class="body-txt">'+
               'Bearing Roll No. <strong>'+esc(roll)+'</strong>'+colTxt+
-              ' has successfully completed a <strong>'+esc(dur)+' Internship Programme</strong> on'+
+              ' has successfully completed a <strong>'+esc(dur)+' Internship Programme</strong> in <strong>'+esc(mode)+'</strong> mode on'+
               ' <strong>'+esc(domain)+'</strong>'+
               ' from <strong>'+esc(fmtDate(start))+'</strong> to <strong>'+esc(fmtDate(end))+'</strong>'+
               ' at Medhasya Technologies.'+(stipend.toLowerCase()==='paid'
@@ -540,7 +541,7 @@
       }
  
       /* ── Offer Letter ── */
-      function renderOfferLetter({certID,name,roll,college,domain,dur,start,end,course,yr,stipend,mentor}){
+      function renderOfferLetter({certID,name,roll,college,domain,dur,start,end,course,yr,stipend,mentor,mode}){
         var _mo=["January","February","March","April","May","June","July","August","September","October","November","December"];
  
         // Offer letter date = 1 day BEFORE start date (pure arithmetic, no new Date(), no timezone shifts)
@@ -561,7 +562,7 @@
             '<div class="ltr-to">To,<br><strong>'+esc(name)+'</strong><br><span>'+esc(course)+(yr?" | "+esc(yr):"")+'</span><br><span>'+esc(college)+'</span></div>'+
             '<div class="ltr-subject">Subject: Offer of Internship — <span>'+esc(domain)+'</span></div>'+
             '<div class="aicte-note">This internship program is designed in alignment with AICTE Internship Policy and Industry Internship Guidelines.</div>'+
-            '<div class="ltr-body">Dear <strong>'+esc(name)+'</strong>,<br><br>We are delighted to offer you an internship opportunity with <strong>MEDHASYA TECHNOLOGIES</strong> in the domain of <strong>'+esc(domain)+'</strong>. Your profile reflects the potential and enthusiasm that aligns with our organizational values of <em>Knowledge, Growth, and Excellence</em>. This internship is for a duration of <strong>'+esc(dur)+'</strong>, commencing from <strong>'+esc(fmtDate(start))+'</strong> and concluding on <strong>'+esc(fmtDate(end))+'</strong>.</div>'+
+            '<div class="ltr-body">Dear <strong>'+esc(name)+'</strong>,<br><br>We are delighted to offer you an internship opportunity with <strong>MEDHASYA TECHNOLOGIES</strong> in the domain of <strong>'+esc(domain)+'</strong>. Your profile reflects the potential and enthusiasm that aligns with our organizational values of <em>Knowledge, Growth, and Excellence</em>. This internship is for a duration of <strong>'+esc(dur)+'</strong> and will be conducted in <strong>'+esc(mode)+'</strong> mode, commencing from+esc(fmtDate(start))+'</strong> and concluding on <strong>'+esc(fmtDate(end))+'</strong>.</div>'+
             '<div class="details-title">Internship Details</div>'+
             '<table class="details-table">'+
               '<tr><td>Candidate Name</td><td>:</td><td>'+esc(name)+'</td></tr>'+
@@ -570,6 +571,8 @@
               '<tr><td>Position</td><td>:</td><td>Intern</td></tr>'+
               '<tr><td>Domain</td><td>:</td><td>'+esc(domain)+'</td></tr>'+
               '<tr><td>Duration</td><td>:</td><td>'+esc(dur)+'</td></tr>'+
+
+'<tr><td>Internship Mode</td><td>:</td><td>'+esc(mode)+'</td></tr>'+
               '<tr><td>Internship Period</td><td>:</td><td>'+esc(fmtDate(start))+' to '+esc(fmtDate(end))+'</td></tr>'+
               '<tr><td>Stipend</td><td>:</td><td>'+esc(stipend)+'</td></tr>'+
               '<tr><td>Working Hours</td><td>:</td><td>Flexible</td></tr>'+
